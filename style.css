@@ -9,12 +9,28 @@
 body {
   background: linear-gradient(135deg, #eee062, #be609f);
   min-height: 100vh;
+  /* FIX 1: Use Flexbox Column layout for the entire page */
   display: flex;
-  flex-direction: column;
+  flex-direction: column; 
   align-items: center;
-  justify-content: start;
-  padding-top: 80px;
+  justify-content: start; /* Content starts from the top */
+  padding: 0; /* Remove padding from body */
   color: #333;
+}
+
+/* New Content Wrapper for Layout Control */
+#main-content {
+    /* FIX 2: This wrapper takes up ALL available space, pushing the footer down */
+    flex-grow: 1; 
+    
+    /* Re-center the content elements within the body */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    /* Add top spacing here instead of on the body */
+    padding-top: 80px; 
+    padding-bottom: 20px;
 }
 
 /* Title and Subtitle */
@@ -164,7 +180,7 @@ p {
 
 /* Responsive */
 @media (max-width: 480px) {
-  body {
+  #main-content {
     padding-top: 50px;
   }
   #todo-input {
@@ -175,9 +191,23 @@ p {
   }
 }
 
+/* Footer Styling */
 footer {
+    /* FIX 3: Ensure footer spans full width and sits right at the bottom */
+    width: 100%;
+    /* Use margin-top: auto to push the footer down in the flex container */
+    margin-top: auto; 
+    padding: 10px 0;
     text-align: center;
-    margin-top: 20px;
-    color: gray;
+    color: #fff; 
     font-size: 14px;
+    
+    /* Using position: fixed is the most reliable way to stick it to the viewport */
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    
+    background: rgba(0, 0, 0, 0.1); 
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 10;
 }
